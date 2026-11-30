@@ -68,6 +68,17 @@ A memory system stores facts taken from documents. When a document changes, a ju
 - **Code:** not published. The builder's code and test cases are private.
 - **Write-up:** [the build page](https://www.eventum.ai/jev-builds/knowledge-drift-judge), with the method and the limits
 
+### Labeling remote jobs: Jev against Claude Haiku 5.5
+
+RVC, a job board for remote work, labels each new posting as worldwide remote, remote in one country, hybrid or on-site. Jev was tested on that label against Claude Haiku 5.5, RVC's production model at the time of the test.
+
+- **What Jev judges:** one question per posting, with five options whose definitions carry RVC's rules for the edge cases. One call per posting.
+- **Result:** 97.1% accuracy for Jev 1.14 against 94.5% for Claude Haiku 5.5 with reasoning, which the builder calls a tie, with Jev about 50 times faster (0.18 s against 9.0 s per posting) and about 6 times cheaper ($0.23 against $1.32 per 1,000 postings). With generic option definitions Jev scored 88.6%.
+- **Tested:** Jev 1.14, October 2026, 200 postings drawn from 24,346, with the plan, sample and scoring fixed and timestamped before the run.
+- **Built by:** [Dmitry Ivanov](https://www.eventum.ai/jev-builds/remote-job-labels)
+- **Data and scoring:** [maketeamake/rvc-work-arrangement-benchmark](https://github.com/maketeamake/rvc-work-arrangement-benchmark) (MIT code, CC BY 4.0 data). The prompts and question sets are not published.
+- **Write-up:** [the build page](https://www.eventum.ai/jev-builds/remote-job-labels), with the method and the limits
+
 ## Eventum's own work with Jev
 
 - [How Eventum cut LLM screening costs 104x with TypeSafe](https://www.eventum.ai/case-studies/how-eventum-cut-llm-screening-costs-104x-with-typesafe) (case study)

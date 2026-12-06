@@ -79,6 +79,17 @@ RVC, a job board for remote work, labels each new posting as worldwide remote, r
 - **Data and scoring:** [maketeamake/rvc-work-arrangement-benchmark](https://github.com/maketeamake/rvc-work-arrangement-benchmark) (MIT code, CC BY 4.0 data). The prompts and question sets are not published.
 - **Write-up:** [the build page](https://www.eventum.ai/jev-builds/remote-job-labels), with the method and the limits
 
+### Jev answers rubric questions first, and a person takes the ones it is unsure of
+
+Teams that check LLM-written texts with yes/no rubric questions pay a person for every answer. Jev answered first, with a probability, and a person answered the questions it was unsure of. Measured on InFoBench questions, each answered by three experts, against gpt-6-luna in the same role.
+
+- **What Jev judges:** one request per LLM-written text, with the probability that each of its rubric questions is answered yes. Code takes "yes" above an upper boundary and "no" below a lower one, and sends the questions in between to a person.
+- **Result:** in the test planned in advance, the answers taken from Jev were right 93.0% of the time, 1.1 points short of the 94.1% bar the builder set. In a later check, made after that result, a person answered 25 of every 100 questions and the combined answers were right 94.9% of the time, against 93.3% for the person alone. Jev answered all 1,115 questions for about 1.6 cents in 8 seconds, against $0.064 and 115 seconds for gpt-6-luna.
+- **Tested:** jev-1.14.0, November 2026, repeated 4 December 2026, 1,115 questions from 50 tasks.
+- **Built by:** [George Atoyan](https://www.eventum.ai/jev-builds/rubric-judge)
+- **Code:** [atoyangeor/jev-rubric-judge](https://github.com/atoyangeor/jev-rubric-judge) (MIT)
+- **Write-up:** [the build page](https://www.eventum.ai/jev-builds/rubric-judge), with the method and the limits
+
 ## Eventum's own work with Jev
 
 - [How Eventum cut LLM screening costs 104x with TypeSafe](https://www.eventum.ai/case-studies/how-eventum-cut-llm-screening-costs-104x-with-typesafe) (case study)

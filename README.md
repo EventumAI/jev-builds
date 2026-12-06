@@ -78,6 +78,7 @@ RVC, a job board for remote work, labels each new posting as worldwide remote, r
 - **Built by:** [Dmitry Ivanov](https://www.eventum.ai/jev-builds/remote-job-labels)
 - **Data and scoring:** [maketeamake/rvc-work-arrangement-benchmark](https://github.com/maketeamake/rvc-work-arrangement-benchmark) (MIT code, CC BY 4.0 data). The prompts and question sets are not published.
 - **Write-up:** [the build page](https://www.eventum.ai/jev-builds/remote-job-labels), with the method and the limits
+- **Article:** [How we got a cheap classifier to label remote jobs as well as Haiku 5.5](https://www.eventum.ai/blog/how-we-got-a-cheap-classifier-to-label-remote-jobs-as-well-as-haiku), the builder's own write-up on Eventum's blog
 
 ### Jev answers rubric questions first, and a person takes the ones it is unsure of
 

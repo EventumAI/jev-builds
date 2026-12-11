@@ -91,6 +91,17 @@ Teams that check LLM-written texts with yes/no rubric questions pay a person for
 - **Code:** [atoyangeor/jev-rubric-judge](https://github.com/atoyangeor/jev-rubric-judge) (MIT)
 - **Write-up:** [the build page](https://www.eventum.ai/jev-builds/rubric-judge), with the method and the limits
 
+### Jev scores each coding task, and code picks which Claude model gets it
+
+An AI coding agent hands each task to a model. Jev scored four coding tickets on seven questions, and fixed rules in code picked the Claude model. Measured against sending every ticket to the top model, Claude Fable 5.1, and against a fresh Claude Fable 5.1 reading each ticket and choosing. A small test, not a production benchmark.
+
+- **What Jev judges:** one request per ticket, scoring it from 0 to 3 on scope, reasoning, ambiguity, risk, independence, parallelism and verifiability. Code adds reasoning, ambiguity and risk into a difficulty that picks Haiku, Sonnet, Opus or Fable, with risk setting a floor. When Jev is unsure of a score, a read-only agent on Haiku looks at the code and Jev scores the ticket again.
+- **Result:** all three setups passed the same 51 hidden tests. The models cost $3.47 with Jev choosing, $6.37 with Claude Fable 5.1 choosing and $9.09 with Claude Fable 5.1 on every ticket. Jev's six calls that chose the models cost $0.0005, against $1.69 for the Claude calls that did the same job.
+- **Tested:** jev-latest, September 19 and 20, 2026, four tickets for a 139-line Python app, one run per setup.
+- **Built by:** [Zaid Marji](https://www.eventum.ai/jev-builds/coding-model-router)
+- **Code:** [LoomLabs-Venture-Studio/model-router](https://github.com/LoomLabs-Venture-Studio/model-router) (MIT)
+- **Write-up:** [the build page](https://www.eventum.ai/jev-builds/coding-model-router), with the method, the limits and three animated figures
+
 ## Eventum's own work with Jev
 
 - [How Eventum cut LLM screening costs 104x with TypeSafe](https://www.eventum.ai/case-studies/how-eventum-cut-llm-screening-costs-104x-with-typesafe) (case study)

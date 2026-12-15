@@ -80,6 +80,17 @@ RVC, a job board for remote work, labels each new posting as worldwide remote, r
 - **Write-up:** [the build page](https://www.eventum.ai/jev-builds/remote-job-labels), with the method and the limits
 - **Article:** [How we got a cheap classifier to label remote jobs as well as Haiku 5.5](https://www.eventum.ai/blog/how-we-got-a-cheap-classifier-to-label-remote-jobs-as-well-as-haiku), the builder's own write-up on Eventum's blog
 
+### Jev routes each message in a booking assistant, against two Gemini models
+
+An assistant for finding accommodation first decides what each message is: a new search, a change to the search, a question about a listing, or general chat. Jev was tested as an alternative to the assistant's Gemini router, against Gemini 2.5 Flash and Gemini 3.5 Flash-Lite.
+
+- **What Jev judges:** one API request per message with one to five choice questions, depending on the conversation state, each answered independently. Deterministic code combines the answers into a route, and returns "incomplete" instead of a route when they contradict each other.
+- **Result:** 77 of 81 held-out cases routed to the right action, the same as Gemini 2.5 Flash (Gemini 3.5 Flash-Lite: 76), with 1 critical error against 2 and 5. Median routing latency 0.467 s against 2.168 s and 1.432 s. Estimated cost per 1,000 requests $0.09 against $1.06 and $1.37 with the prompt caching seen in the runs ($1.76 and $1.41 with none).
+- **Tested:** Jev 1.14.0, November 12, 2026, 81 held-out cases and 58 development cases, 112 of the 139 based on Taskmaster-2.
+- **Built by:** [Leyla Mehtiyeva](https://www.eventum.ai/jev-builds/booking-assistant-routing)
+- **Benchmark:** [leylamehtiyeva/booking-ai-router-benchmark](https://github.com/leylamehtiyeva/booking-ai-router-benchmark) (MIT code, CC BY 4.0 cases), with the labeled cases, saved predictions and the scoring code to recompute the results offline. The assistant's own code is not published.
+- **Write-up:** [the build page](https://www.eventum.ai/jev-builds/booking-assistant-routing), with the method, the limits, the architecture and a demo recording
+
 ### Jev answers rubric questions first, and a person takes the ones it is unsure of
 
 Teams that check LLM-written texts with yes/no rubric questions pay a person for every answer. Jev answered first, with a probability, and a person answered the questions it was unsure of. Measured on InFoBench questions, each answered by three experts, against gpt-6-luna in the same role.
@@ -101,6 +112,17 @@ An AI coding agent hands each task to a model. Jev scored four coding tickets on
 - **Built by:** [Zaid Marji](https://www.eventum.ai/jev-builds/coding-model-router)
 - **Code:** [LoomLabs-Venture-Studio/model-router](https://github.com/LoomLabs-Venture-Studio/model-router) (MIT)
 - **Write-up:** [the build page](https://www.eventum.ai/jev-builds/coding-model-router), with the method, the limits and three animated figures
+
+### Jev marks Medicaid caseworker tasks urgent, priority or routine, against GPT-4o-mini
+
+A caseworker queue needs each pending Medicaid task marked urgent, priority or routine under a written rubric, with unclear cases sent to a person. Jev and GPT-4o-mini got the same case note, the same facts pulled out by code and the same rubric.
+
+- **What Jev judges:** three choice questions in one request: the priority, the rubric rule behind it, and whether a person should look. Code settles a case only when Jev's confidence in the priority is at least 0.85, the review answer is none and the rule fits the priority. Everything else goes to a caseworker.
+- **Result:** Jev matched the reference priority on 73.0% of 200 held-out synthetic cases, against 57.5% for GPT-4o-mini. Of the 29 cases Jev settled without review, 28 matched (GPT-4o-mini: 45 of 74). Jev marked 44 of the 67 urgent cases urgent, against 57 for GPT-4o-mini, and took a median 253 ms per case against 2,035 ms. After the builder fixed the deadline extractor, a re-run on the same cases, no longer held out, gave 89.0% against 68.0%. The program that wrote the cases also set their reference priorities, so the figures measure agreement with the rubric's rules, not with caseworkers.
+- **Tested:** jev-1.14.0, November 23, 2026, 200 synthetic Maryland cases scored with the pipeline frozen beforehand.
+- **Built by:** [Brahma Sen](https://www.eventum.ai/jev-builds/medicaid-caseworker-triage)
+- **Code:** [brahmapsen/jev-medicaid](https://github.com/brahmapsen/jev-medicaid) (MIT), with [the rubric](https://github.com/brahmapsen/jev-medicaid/blob/main/benchmark/stage1e/v1.0.0/frozen/rubric.md)
+- **Write-up:** [the build page](https://www.eventum.ai/jev-builds/medicaid-caseworker-triage), with the method and the limits
 
 ## Eventum's own work with Jev
 

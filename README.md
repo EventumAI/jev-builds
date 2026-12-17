@@ -126,10 +126,10 @@ A caseworker queue needs each pending Medicaid task marked urgent, priority or r
 
 ### Jevoodle: Jev recognizes a drawing while you draw
 
-Entry 011. Eventum’s drawing game needs to recognize unfinished sketches with a look every 250 ms. Jev, TypeSafe’s System One model, was paired with GPT-5.4 mini on the same images and 50 playable words.
+Entry 011. Eventum’s drawing game needs to recognize unfinished sketches and can look again 350 ms after each answer. Jev, TypeSafe’s System One model, was paired with GPT-5.4 mini on the same images and 50 playable words.
 
 - **What Jev judges:** which word best matches a 280 × 280 image of the strokes so far. Game code ranks the playable words. The player wins when their word leads on two looks in a row, subject to checks for writing and unsafe content.
-- **Result:** finished accuracy 404 of 500 (80.8%) against 337 of 500 (67.4%) for GPT-5.4 mini; at 60% drawn, 195 of 500 (39.0%) against 141 of 500 (28.2%). Median request time 117 ms against 874 ms, with valid answers under 250 ms on 95.9% against 0.0% of looks. Jev had 0 failed requests; GPT-5.4 mini had 6. Failed requests count as wrong. No successful answer was retried.
+- **Result:** finished accuracy 404 of 500 (80.8%) against 337 of 500 (67.4%) for GPT-5.4 mini; at 60% drawn, 195 of 500 (39.0%) against 141 of 500 (28.2%). Median request time 117 ms against 874 ms, with a 90th-percentile time per Jev look of 183 ms against 1,214 ms for GPT-5.4 mini. Jev had 0 failed requests; GPT-5.4 mini had 6. Failed requests count as wrong. No successful answer was retried.
 - **Cost:** returned usage totals $0.04905 for Jev and $0.41374 for GPT-5.4 mini, across all 1,000 looks per model. 6 OpenAI requests returned no usage, so their charges remain unknown. Token-based estimates at list prices, not invoices.
 - **Tested:** jev-1.14.0 and gpt-5.4-mini-2026-03-17, December 17, 2026. 500 saved Quick, Draw! sketches, 10 for each of the 50 playable words, at 60% of pen points and finished. Up to four concurrent requests per model in paired waves from one PC. Jev retains the production safety checks; GPT-5.4 mini only picks a word from the 50-word list. This does not measure live player latency.
 - **Built by:** [David Bressler](https://www.eventum.ai/jev-builds/jevoodle)

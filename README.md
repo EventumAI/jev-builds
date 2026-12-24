@@ -137,6 +137,18 @@ Entry 011. Eventum’s drawing game needs to recognize unfinished sketches and c
 - **Game:** [Jevoodle](https://www.jevoodle.com), with [the explainer](https://www.jevoodle.com/jev)
 - **Write-up:** [the build page](https://www.eventum.ai/jev-builds/jevoodle), with the paired comparison, the limits and the launch film
 
+### Jev reranks hybrid search results, against a cross-encoder reranker
+
+Hybrid search, keyword and vector search fused into one list, finds 30 candidate passages for each question, and a reranker puts them in order. Jev was tested as the reranker on FiQA, a public set of financial questions with recorded answers, against an INT8 MiniLM cross-encoder ordering the same 30 passages.
+
+- **What Jev judges:** one request per question with 30 yes-or-no questions, one per passage: does this passage help answer the question, even partially? Code sorts the passages by Jev's probability of yes, highest first.
+- **Result:** 0.4802 nDCG@10 (how high the recorded answers sit in the top ten, from 0 to 1), against 0.3777 for the cross-encoder and 0.3414 for hybrid search alone. The paired 95% interval for Jev's lead over the cross-encoder is +0.0830 to +0.1216. Dropping passages below 0.40 cut the lists by 51.4% and scored 0.4760. The cross-encoder reads at most 512 tokens and cut 1,199 of the 19,440 question and passage pairs, while Jev read every passage in full.
+- **Cost:** about $0.17 per 1,000 questions for Jev at its launch price, which runs to December 31, 2026, and $0.35 at the standard price. The cross-encoder ran locally, with no API fee.
+- **Tested:** jev-1.16.0, December 17, 2026, 648 held-out questions, with the wording and the cutoff chosen on 500 separate development questions and frozen first.
+- **Built by:** [Konstantin Kotik](https://www.eventum.ai/jev-builds/hybrid-search-reranking)
+- **Code:** [kotikkonstantin/jev-hybrid-search-benchmark](https://github.com/kotikkonstantin/jev-hybrid-search-benchmark) (MIT code, CC BY-SA 4.0 data), with [an example that runs without an API key](https://github.com/kotikkonstantin/jev-hybrid-search-benchmark/tree/main/contribution/cookbooks/fiqa_hybrid)
+- **Write-up:** [the build page](https://www.eventum.ai/jev-builds/hybrid-search-reranking), with the method and the limits
+
 ## Eventum's own work with Jev
 
 - [How Eventum cut LLM screening costs 104x with TypeSafe](https://www.eventum.ai/case-studies/how-eventum-cut-llm-screening-costs-104x-with-typesafe) (case study)
